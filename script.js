@@ -1,5 +1,7 @@
-// ===== Settings: put your WhatsApp business number here (country code + number, digits only) =====
-const WHATSAPP_NUMBER = '910000000000';
+// ===== Settings =====
+// Enquiries are emailed to this address through FormSubmit (https://formsubmit.co), free, no backend needed.
+const ENQUIRY_EMAIL = 'anandnpj2026@gmail.com';
+const WHATSAPP_NUMBER = '919686457788';
 
 document.addEventListener('DOMContentLoaded', () => {
   // Mobile menu: expand / collapse
@@ -28,12 +30,15 @@ document.addEventListener('DOMContentLoaded', () => {
     btn.addEventListener('click', () => { planSelect.value = btn.dataset.plan; });
   });
 
-  // Enquiry form -> opens WhatsApp with the details filled in (works on static hosting like GitHub Pages)
+  // Enquiry form -> emailed to ENQUIRY_EMAIL via FormSubmit
   const form = document.getElementById('enquiryForm');
   const msg = document.getElementById('formMsg');
-  form.addEventListener('submit', e => {
+  const submitBtn = document.getElementById('submitBtn');
+  form.addEventListener('submit', async e => {
     e.preventDefault();
+    msg.className = 'form-msg';
     const data = new FormData(form);
+    if (data.get('_honey')) return; // spam bot
     const parent = (data.get('parent') || '').trim();
     const phone = (data.get('phone') || '').replace(/\D/g, '');
     const age = data.get('age');
@@ -41,17 +46,36 @@ document.addEventListener('DOMContentLoaded', () => {
       msg.textContent = 'Please enter your name, a 10-digit phone number and your child’s age.';
       return;
     }
-    const text = [
-      'Hi Fist Bump! I’d like to book a free trial.',
-      `Parent: ${parent}`,
-      `Phone: ${phone}`,
-      `Child’s age: ${age}`,
-      `Plan: ${data.get('plan')}`,
-      data.get('message') ? `Message: ${data.get('message').trim()}` : ''
-    ].filter(Boolean).join('\n');
-    msg.textContent = 'Opening WhatsApp…';
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-    form.reset();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending…';
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${ENQUIRY_EMAIL}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({
+          _subject: `New Fist Bump enquiry from ${parent}`,
+          _template: 'table',
+          'Parent name': parent,
+          'Phone': phone,
+          'Child age': age,
+          'Plan': data.get('plan'),
+          'Message': (data.get('message') || '').trim() || '-'
+        })
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && String(out.success) === 'true') {
+        msg.className = 'form-msg ok';
+        msg.textContent = 'Thank you! We’ve received your enquiry and will call you within a day.';
+        form.reset();
+      } else {
+        throw new Error(out.message || 'Send failed');
+      }
+    } catch (err) {
+      msg.innerHTML = 'Sorry, that didn’t go through. Please call <a href="tel:+919686457788">+91 96864 57788</a> or <a href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send Enquiry';
+    }
   });
 
   // Back-to-top button

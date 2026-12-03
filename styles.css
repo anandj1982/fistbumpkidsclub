@@ -39,6 +39,12 @@ p { color: var(--body); margin-bottom: 1rem; }
 .btn-ghost:hover { background: var(--navy); color: var(--white); border-color: var(--navy); }
 .btn-sm { padding: 10px 20px; font-size: .9rem; }
 
+/* demo banner */
+.demo-banner { background: var(--yellow); color: var(--navy); text-align: center; font-size: .9rem; padding: 8px 16px; line-height: 1.4; }
+.demo-banner b { font-family: 'Poppins', sans-serif; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.form-msg.ok { color: var(--teal); font-weight: 600; }
+
 /* header */
 .site-header { position: sticky; top: 0; z-index: 100; background: rgba(251, 248, 242, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 .site-header::before { content: ""; display: block; height: 5px; background: linear-gradient(90deg, var(--orange) 0 33%, var(--yellow) 33% 66%, var(--teal-light) 66%); }
