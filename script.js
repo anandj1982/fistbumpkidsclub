@@ -1,6 +1,6 @@
 // ===== Settings =====
 // Enquiries are emailed to this address through FormSubmit (https://formsubmit.co), free, no backend needed.
-const ENQUIRY_EMAIL = 'anandnpj2026@gmail.com';
+const ENQUIRY_EMAIL = 'anandnjp2026@gmail.com';
 const WHATSAPP_NUMBER = '919686457788';
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -34,18 +34,44 @@ document.addEventListener('DOMContentLoaded', () => {
   const form = document.getElementById('enquiryForm');
   const msg = document.getElementById('formMsg');
   const submitBtn = document.getElementById('submitBtn');
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
+
+  // Shared check for both buttons
+  function readForm() {
     msg.className = 'form-msg';
     const data = new FormData(form);
-    if (data.get('_honey')) return; // spam bot
+    if (data.get('_honey')) return null; // spam bot
     const parent = (data.get('parent') || '').trim();
     const phone = (data.get('phone') || '').replace(/\D/g, '');
     const age = data.get('age');
     if (!parent || phone.length < 10 || !age) {
       msg.textContent = 'Please enter your name, a 10-digit phone number and your child’s age.';
-      return;
+      return null;
     }
+    return { data, parent, phone, age };
+  }
+
+  // "Send on WhatsApp" -> opens WhatsApp with the enquiry typed in, ready to send
+  document.getElementById('waBtn').addEventListener('click', () => {
+    const v = readForm();
+    if (!v) return;
+    const text = [
+      'Hi Fist Bump! I’d like to book a free trial.',
+      `Parent: ${v.parent}`,
+      `Phone: ${v.phone}`,
+      `Child’s age: ${v.age}`,
+      `Plan: ${v.data.get('plan')}`,
+      (v.data.get('message') || '').trim() ? `Message: ${v.data.get('message').trim()}` : ''
+    ].filter(Boolean).join('\n');
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+    msg.className = 'form-msg ok';
+    msg.textContent = 'WhatsApp opened. Tap send there to reach us.';
+  });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    msg.className = 'form-msg';
+    const v = readForm();
+    if (!v) return;
+    const { data, parent, phone, age } = v;
     submitBtn.disabled = true;
     submitBtn.textContent = 'Sending…';
     try {
@@ -74,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
       msg.innerHTML = 'Sorry, that didn’t go through. Please call <a href="tel:+919686457788">+91 96864 57788</a> or <a href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener">message us on WhatsApp</a>.';
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = 'Send Enquiry';
+      submitBtn.textContent = 'Send Enquiry by Email';
     }
   });
 
