@@ -198,6 +198,8 @@ details p { padding-bottom: 18px; margin: 0; }
 .enrol-done .small { font-size: .9rem; }
 #faq details { background: var(--white); }
 
+.form-reason { display: inline-block; margin-top: 6px; font-size: .8rem; color: var(--body); font-weight: 400; }
+
 /* footer */
 .site-footer { background: #142038; color: #C9D2E3; padding: 36px 0; }
 .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }

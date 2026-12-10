@@ -6,6 +6,16 @@ const ENROL_EMAIL = 'anandnjp2026@gmail.com';
 const WHATSAPP_NUMBER = '919686457788';
 
 document.addEventListener('DOMContentLoaded', () => {
+  // Adds FormSubmit's own reason (e.g. "This form needs Activation") under an error message
+  const showReason = (el, err) => {
+    const reason = (err && err.message) ? String(err.message) : 'Unknown error';
+    console.warn('[Fist Bump form]', reason);
+    const small = document.createElement('small');
+    small.className = 'form-reason';
+    small.textContent = 'Reason: ' + reason;
+    el.appendChild(document.createElement('br'));
+    el.appendChild(small);
+  };
   // Mobile menu: expand / collapse
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
@@ -90,7 +100,7 @@ document.addEventListener('DOMContentLoaded', () => {
           'Message': (data.get('message') || '').trim() || '-'
         })
       });
-      const out = await res.json().catch(() => ({}));
+      const out = await res.json().catch(() => ({ message: `Server replied ${res.status} ${res.statusText}` }));
       if (res.ok && String(out.success) === 'true') {
         msg.className = 'form-msg ok';
         msg.textContent = 'Thank you! We’ve received your enquiry and will call you within a day.';
@@ -100,6 +110,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     } catch (err) {
       msg.innerHTML = 'Sorry, that didn’t go through. Please call <a href="tel:+919686457788">+91 96864 57788</a> or <a href="https://wa.me/' + WHATSAPP_NUMBER + '" target="_blank" rel="noopener">message us on WhatsApp</a>.';
+      showReason(msg, err);
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = 'Send Enquiry by Email';
@@ -261,7 +272,7 @@ document.addEventListener('DOMContentLoaded', () => {
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
         body: JSON.stringify(payload)
       });
-      const out = await res.json().catch(() => ({}));
+      const out = await res.json().catch(() => ({ message: `Server replied ${res.status} ${res.statusText}` }));
       if (!(res.ok && String(out.success) === 'true')) throw new Error(out.message || 'Send failed');
 
       // 4. Show the confirmation
@@ -277,6 +288,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } catch (err) {
       const summary = `Hi Fist Bump! I'd like to enrol my child.\nRef: ${ref}\nChild: ${childName}, age ${age}\nPlan: ${plan}, start ${niceDate(f.get('startDate'))}\nParent: ${parentName}, ${mobile}`;
       enrolMsg.innerHTML = 'Sorry, the form couldn’t be sent just now. Your details are still here — please try again, or <a href="https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(summary) + '" target="_blank" rel="noopener">send your enrolment on WhatsApp</a> or call <a href="tel:+919686457788">+91 96864 57788</a>.';
+      showReason(enrolMsg, err);
     } finally {
       enrolBtn.disabled = false;
       enrolBtn.textContent = 'Submit Enrolment';
