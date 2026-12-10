@@ -32,6 +32,7 @@
       <a href="#programs">Programs</a>
       <a href="#day">Daily Schedule</a>
       <a href="#pricing">Pricing</a>
+      <a href="#enrol">Enrol</a>
       <a href="#safety">Safety</a>
       <a href="#faq">FAQ</a>
       <a href="#contact" class="btn btn-sm">Book a Free Trial</a>
@@ -49,7 +50,7 @@
         <p class="hero-sub">Homework done, English improved, skills learned, energy burned — all in one safe place. Monday to Friday, 4 PM to 9 PM.</p>
         <div class="hero-cta">
           <a href="#contact" class="btn">Book a Free Trial</a>
-          <a href="#programs" class="btn btn-ghost">Explore Programs</a>
+          <a href="#enrol" class="btn btn-ghost">Enrol Now</a>
         </div>
         <ul class="hero-facts">
           <li><b>3–10</b><span>years</span></li>
@@ -139,13 +140,13 @@
           <h3>Core</h3>
           <p class="amount">₹5,999<span>/month</span></p>
           <ul><li>Monday–Friday, 4–9 PM</li><li>Daily homework &amp; revision</li><li>School project assistance</li><li>Sports, art &amp; play time</li><li>Parent app updates</li></ul>
-          <a href="#contact" class="btn" data-plan="Core">Join Core</a>
+          <a href="#enrol" class="btn" data-enrol-plan="Core">Enrol in Core</a>
         </div>
         <div class="price">
           <h3>Plus</h3>
           <p class="amount">₹7,999<span>/month</span></p>
           <ul><li>Everything in Core</li><li>English language programme</li><li>Skill-development modules</li><li>Monthly progress report</li><li>Priority for holiday camps</li></ul>
-          <a href="#contact" class="btn btn-ghost" data-plan="Plus">Join Plus</a>
+          <a href="#enrol" class="btn btn-ghost" data-enrol-plan="Plus">Enrol in Plus</a>
         </div>
       </div>
       <div class="offers">
@@ -156,8 +157,92 @@
     </div>
   </section>
 
+  <!-- ENROLMENT -->
+  <section class="section" id="enrol">
+    <div class="container narrow-wide">
+      <p class="eyebrow center">Enrolment</p>
+      <h2 class="center">Enrol your child at Fist Bump</h2>
+      <p class="center enrol-intro">Fill in this form and we’ll call you within one working day to confirm the start date and fees. No payment is taken online.</p>
+
+      <form class="enrol-form" id="enrolForm" novalidate>
+        <fieldset>
+          <legend><span class="step">1</span> Child’s details</legend>
+          <div class="grid-2">
+            <label>Child’s full name *<input type="text" name="childName" required autocomplete="off"></label>
+            <label>Date of birth *<input type="date" name="dob" id="dob" required><small class="hint" id="ageHint">Ages 3 to 10</small></label>
+            <label>Gender<select name="gender"><option value="">Prefer not to say</option><option>Girl</option><option>Boy</option></select></label>
+            <label>Class / grade *<select name="grade" required><option value="">Select</option><option>Pre-KG</option><option>LKG</option><option>UKG</option><option>Class 1</option><option>Class 2</option><option>Class 3</option><option>Class 4</option><option>Class 5</option></select></label>
+            <label class="span-2">School name *<input type="text" name="school" required></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">2</span> Parent / guardian</legend>
+          <div class="grid-2">
+            <label>Parent / guardian name *<input type="text" name="parentName" required autocomplete="name"></label>
+            <label>Relationship *<select name="relationship" required><option value="">Select</option><option>Mother</option><option>Father</option><option>Guardian</option></select></label>
+            <label>Mobile number *<input type="tel" name="mobile" required inputmode="tel" autocomplete="tel" placeholder="10-digit mobile"></label>
+            <label>Email *<input type="email" name="email" required autocomplete="email" placeholder="you@example.com"></label>
+            <label>Alternate mobile<input type="tel" name="altMobile" inputmode="tel" placeholder="Optional"></label>
+            <label>Area / locality *<input type="text" name="area" required placeholder="e.g. Velachery"></label>
+            <label class="span-2">Home address *<textarea name="address" rows="2" required autocomplete="street-address"></textarea></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">3</span> Plan &amp; start date</legend>
+          <div class="grid-2">
+            <label>Plan *<select name="plan" id="enrolPlan" required><option value="">Select</option><option value="Core">Core — ₹5,999/month</option><option value="Plus">Plus — ₹7,999/month</option><option value="Day Pass">Day Pass — ₹599/day</option></select></label>
+            <label>Billing *<select name="billing" required><option>Monthly</option><option>Yearly (15% off)</option></select></label>
+            <label>Preferred start date *<input type="date" name="startDate" id="startDate" required></label>
+            <label>Sibling already at Fist Bump?<select name="sibling"><option>No</option><option>Yes (10% sibling discount)</option></select></label>
+            <label>School pick-up needed? *<select name="schoolPickup" id="schoolPickup" required><option value="">Select</option><option>Yes</option><option>No, I will drop my child</option></select></label>
+            <label>School dismissal time<input type="time" name="dismissal" placeholder="e.g. 15:30"></label>
+            <label class="span-2">External trainings needing pick-up &amp; drop<input type="text" name="externalTraining" placeholder="Optional, e.g. Swimming, Tue &amp; Thu, 6 PM, Anna Nagar"><small class="hint">Free within 3 km; distance-based charge beyond.</small></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">4</span> Health &amp; safety</legend>
+          <div class="grid-2">
+            <label class="span-2">Allergies, food restrictions or medical needs<textarea name="health" rows="2" placeholder="Optional. Shared only with Fist Bump staff caring for your child."></textarea></label>
+            <label>Emergency contact name *<input type="text" name="emergencyName" required></label>
+            <label>Emergency contact mobile *<input type="tel" name="emergencyMobile" required inputmode="tel" placeholder="10-digit mobile"></label>
+            <label class="span-2">People allowed to pick up your child *<input type="text" name="authorisedPickup" required placeholder="Names and relationship, e.g. Priya (mother), Ravi (uncle)"><small class="hint">We release children only to these adults, with an OTP.</small></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend><span class="step">5</span> A few last things</legend>
+          <div class="grid-2">
+            <label>How did you hear about us?<select name="source"><option value="">Select</option><option>Friend or family</option><option>School</option><option>Apartment community</option><option>Instagram / Facebook</option><option>Google</option><option>WhatsApp group</option><option>Other</option></select></label>
+            <label>Anything else we should know?<input type="text" name="notes" placeholder="Optional"></label>
+          </div>
+          <div class="checks">
+            <label class="check"><input type="checkbox" name="consentInfo" required> I confirm the details above are correct. *</label>
+            <label class="check"><input type="checkbox" name="consentPolicy" required> I agree to Fist Bump’s safety and OTP pick-up policy, and to collect my child by 9:00 PM. *</label>
+            <label class="check"><input type="checkbox" name="consentPhotos"> I’m happy for my child to appear in photos shared with parents in the Fist Bump app.</label>
+          </div>
+        </fieldset>
+
+        <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <button type="submit" class="btn btn-block" id="enrolBtn">Submit Enrolment</button>
+        <p class="form-msg" id="enrolMsg" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="enrol-done" id="enrolDone" hidden tabindex="-1">
+        <div class="done-icon">🎉</div>
+        <h3>Thank you! Your enrolment has been received.</h3>
+        <p>Reference number: <b id="enrolRef"></b></p>
+        <p id="enrolDoneText"></p>
+        <p class="small">Please keep the reference number. A copy has been sent to your email. Need to change something? Call or WhatsApp <a href="tel:+919686457788">+91 96864 57788</a>.</p>
+        <button type="button" class="btn btn-ghost" id="enrolAgain">Enrol another child</button>
+      </div>
+    </div>
+  </section>
+
   <!-- SAFETY -->
-  <section class="section" id="safety">
+  <section class="section alt" id="safety">
     <div class="container">
       <p class="eyebrow center">Safety &amp; trust</p>
       <h2 class="center">Your child’s safety comes first</h2>
@@ -173,7 +258,7 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section alt" id="faq">
+  <section class="section" id="faq">
     <div class="container narrow">
       <p class="eyebrow center">FAQ</p>
       <h2 class="center">Questions parents ask</h2>
@@ -182,6 +267,7 @@
       <details><summary>Do you pick children up from school?</summary><p>Yes, from partner schools nearby. We also take children to and from external trainings such as swimming or music — free within 3 km, with a distance-based charge beyond.</p></details>
       <details><summary>Will my child’s homework really be finished?</summary><p>Yes. The 4:30–5:45 study hour is protected time, and a mentor checks every notebook. You see the status in the app each day.</p></details>
       <details><summary>Is food provided?</summary><p>A healthy evening snack is included every day. Please tell us about any dietary needs when you enrol.</p></details>
+      <details><summary>How do I enrol my child?</summary><p>Fill in the <a href="#enrol">enrolment form</a>. We’ll call you within one working day to confirm the start date and fees. No payment is taken on the website.</p></details>
       <details><summary>Can we try before we join?</summary><p>Yes — book a free trial day using the form below and come see Fist Bump for yourself.</p></details>
     </div>
   </section>
@@ -227,7 +313,7 @@
       <span class="brand-text"><b>Fist Bump</b><small>The Kids Club</small></span>
     </div>
     <nav aria-label="Footer">
-      <a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#safety">Safety</a><a href="#contact">Contact</a>
+      <a href="#programs">Programs</a><a href="#pricing">Pricing</a><a href="#enrol">Enrol</a><a href="#safety">Safety</a><a href="#contact">Contact</a>
     </nav>
     <p>© <span id="year">2026</span> Fist Bump — The Kids Club. All rights reserved.</p>
   </div>

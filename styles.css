@@ -169,6 +169,35 @@ details p { padding-bottom: 18px; margin: 0; }
 .wa-float:hover { transform: translateY(-3px); }
 @media (max-width: 560px) { .wa-float span { display: none; } .wa-float { padding: 12px; } .form-actions { grid-template-columns: 1fr; } }
 
+/* enrolment */
+.container.narrow-wide { max-width: 900px; }
+.enrol-intro { max-width: 620px; margin: 0 auto 2rem; }
+.enrol-form { background: var(--white); border-radius: 24px; padding: 32px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 22px; }
+.enrol-form fieldset { border: 0; border-top: 1px solid var(--line); padding: 22px 0 0; }
+.enrol-form fieldset:first-of-type { border-top: 0; padding-top: 0; }
+.enrol-form legend { font-family: 'Poppins', sans-serif; font-weight: 600; font-size: 1.1rem; color: var(--navy); display: flex; align-items: center; gap: 10px; margin-bottom: 14px; padding: 0; }
+.enrol-form .step { width: 30px; height: 30px; border-radius: 50%; background: var(--orange); color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-size: .9rem; flex: none; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 18px; }
+.grid-2 .span-2 { grid-column: 1 / -1; }
+.enrol-form label { display: flex; flex-direction: column; gap: 6px; font-weight: 600; font-size: .9rem; color: var(--navy); }
+.enrol-form input, .enrol-form select, .enrol-form textarea { font: inherit; font-weight: 400; padding: 12px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--cream); color: var(--ink); width: 100%; min-height: 48px; }
+.enrol-form input:focus, .enrol-form select:focus, .enrol-form textarea:focus { outline: none; border-color: var(--orange); background: var(--white); }
+.enrol-form .invalid { border-color: #C2410C; background: #FFF4EF; }
+.hint { font-weight: 400; font-size: .8rem; color: var(--body); }
+.hint.err { color: #C2410C; font-weight: 600; }
+.checks { display: flex; flex-direction: column; gap: 10px; margin-top: 16px; }
+.enrol-form label.check { flex-direction: row; align-items: flex-start; gap: 10px; font-weight: 500; color: var(--ink); line-height: 1.45; }
+.enrol-form label.check input { width: 20px; height: 20px; min-height: 0; margin-top: 2px; flex: none; accent-color: var(--orange); }
+.enrol-form label.check.invalid { color: #C2410C; }
+.btn-block { width: 100%; }
+.enrol-done { background: var(--white); border-radius: 24px; padding: 40px 32px; box-shadow: var(--shadow); text-align: center; border-top: 6px solid var(--teal-light); }
+.enrol-done[hidden], .enrol-form[hidden] { display: none; }
+.enrol-done .done-icon { font-size: 3rem; }
+.enrol-done h3 { font-size: 1.4rem; margin: .4rem 0 1rem; }
+.enrol-done #enrolRef { font-family: 'Poppins', sans-serif; color: var(--orange); font-size: 1.15rem; letter-spacing: 1px; }
+.enrol-done .small { font-size: .9rem; }
+#faq details { background: var(--white); }
+
 /* footer */
 .site-footer { background: #142038; color: #C9D2E3; padding: 36px 0; }
 .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
@@ -191,7 +220,7 @@ details p { padding-bottom: 18px; margin: 0; }
 @media (max-width: 860px) {
   .menu-toggle { display: flex; }
   .main-nav { position: absolute; top: 77px; left: 0; right: 0; background: var(--cream); flex-direction: column; align-items: stretch; gap: 0; padding: 0 20px; max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .35s ease; border-bottom: 1px solid var(--line); box-shadow: 0 12px 20px rgba(27, 42, 74, .08); }
-  .main-nav.open { max-height: 480px; padding: 10px 20px 20px; }
+  .main-nav.open { max-height: 640px; padding: 10px 20px 20px; }
   .main-nav a { padding: 14px 4px; border-bottom: 1px solid var(--line); font-size: 1rem; }
   .main-nav a.btn { margin-top: 14px; text-align: center; border-bottom: 2px solid var(--orange); }
   .hero-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
@@ -208,6 +237,9 @@ details p { padding-bottom: 18px; margin: 0; }
   .timeline li { grid-template-columns: 1fr; gap: 4px; }
   .enquiry { padding: 22px; }
   .enquiry .row { grid-template-columns: 1fr; }
+  .grid-2 { grid-template-columns: 1fr; }
+  .enrol-form { padding: 22px 18px; }
+  .enrol-done { padding: 32px 20px; }
   .hero-facts { gap: 24px; }
   .footer-grid { flex-direction: column; text-align: center; }
 }
