@@ -200,6 +200,53 @@ details p { padding-bottom: 18px; margin: 0; }
 
 .form-reason { display: inline-block; margin-top: 6px; font-size: .8rem; color: var(--body); font-weight: 400; }
 
+/* launch: announcement, neighbourhood, limited seats, enrol steps, CTA band */
+.announce-bar { background: var(--yellow); color: var(--navy); text-align: center; font-size: .92rem; padding: 9px 16px; line-height: 1.4; }
+.announce-bar b { font-family: 'Poppins', sans-serif; }
+.announce-bar a { color: var(--navy); font-weight: 700; white-space: nowrap; }
+.launch { background: var(--white); }
+.launch-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.launch-card { background: var(--cream); border: 1px solid var(--line); border-radius: 22px; padding: 32px; }
+.launch-card h2 { font-size: clamp(1.4rem, 2.6vw, 1.9rem); }
+.launch-card.seats { background: var(--navy); border-color: var(--navy); }
+.launch-card.seats h2 { color: var(--white); }
+.launch-card.seats .eyebrow { color: var(--yellow); }
+.launch-card.seats p { color: #C9D2E3; }
+.launch-facts { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-top: 1.2rem; }
+.launch-facts li { display: flex; gap: 12px; align-items: flex-start; color: var(--body); }
+.launch-facts span { font-size: 1.4rem; line-height: 1.2; }
+.launch-facts b { display: block; color: var(--navy); font-family: 'Poppins', sans-serif; font-weight: 600; }
+.seat-callout { margin-top: 1.4rem; background: rgba(255, 201, 60, .12); border: 1.5px dashed var(--yellow); border-radius: 16px; padding: 18px 20px; display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.seat-callout b { color: var(--yellow); font-family: 'Poppins', sans-serif; }
+.seat-callout .btn { background: var(--yellow); border-color: var(--yellow); color: var(--navy); }
+.enrol-steps { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 0 0 1.2rem; }
+.enrol-steps li { display: flex; gap: 12px; background: var(--white); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); color: var(--body); font-size: .92rem; }
+.enrol-steps b { display: block; color: var(--navy); font-family: 'Poppins', sans-serif; font-weight: 600; font-size: .98rem; margin-bottom: 2px; }
+.enrol-steps .num { width: 32px; height: 32px; flex: none; border-radius: 50%; background: var(--teal); color: var(--white); display: inline-flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; font-weight: 700; }
+.enrol-note { font-size: .92rem; margin-bottom: 1.8rem; }
+.cta-band { background: var(--orange); padding: 48px 0; }
+.cta-band-inner { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.cta-band h2 { color: var(--white); margin-bottom: .4rem; }
+.cta-band p { color: #FFE9DF; margin: 0; }
+.cta-band-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn-light { background: var(--white); border-color: var(--white); color: var(--orange-dark); }
+.btn-light:hover { background: var(--cream); border-color: var(--cream); color: var(--orange-dark); }
+.btn-outline-light { background: transparent; border-color: var(--white); color: var(--white); }
+.btn-outline-light:hover { background: var(--white); border-color: var(--white); color: var(--orange-dark); }
+.hero-facts { gap: 18px 30px; }
+.hero-facts b { font-size: 1.5rem; }
+.cta-band-inner > div:first-child { flex: 1 1 420px; }
+@media (max-width: 860px) {
+  .launch-grid { grid-template-columns: 1fr; }
+  .enrol-steps { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  .launch-card { padding: 24px 20px; }
+  .cta-band-actions, .cta-band-actions .btn { width: 100%; text-align: center; }
+  .hero-facts { gap: 18px 24px; }
+  .hero-facts b { font-size: 1.35rem; }
+}
+
 /* footer */
 .site-footer { background: #142038; color: #C9D2E3; padding: 36px 0; }
 .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
