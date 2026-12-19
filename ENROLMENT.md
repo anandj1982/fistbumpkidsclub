@@ -1,6 +1,6 @@
 # Enrolment form: how it works
 
-The **Enrol** section of fistbump.kids lets parents apply online. Each application is emailed to **anandnjp2026@gmail.com**, and the parent gets an automatic copy. No payment is taken on the website: you call the parent to confirm the start date and fees.
+The **Enrol** section of fistbump.kids lets parents apply online. Each application is emailed to **support@fistbump.kids**, and the parent gets an automatic copy. No payment is taken on the website: you call the parent to confirm the start date and fees.
 
 ## Where it lives
 
@@ -34,7 +34,7 @@ Fields marked * are required.
 
    Problem fields turn red, the first one is focused, and a message says what to fix.
 2. **Reference number.** A number like `FB-261210-7NQH` is created: `FB` + date (YYMMDD) + 4 random characters.
-3. **Email.** The details are sent as JSON to `https://formsubmit.co/ajax/anandnjp2026@gmail.com`:
+3. **Email.** The details are sent as JSON to `https://formsubmit.co/ajax/support@fistbump.kids`:
    - `_subject`: "New enrolment: <child> (<plan>) — <reference>", so each email is easy to find.
    - `_template: table`: the email arrives as a neat two-column table.
    - `_replyto`: the parent's email, so pressing Reply in Gmail answers the parent.
@@ -49,7 +49,7 @@ FormSubmit sends nothing until the address is activated. The enquiry form and th
 
 1. Deploy the site.
 2. Open https://www.fistbump.kids (the live site, not a file on your Mac) and submit a test enrolment.
-3. In **anandnjp2026@gmail.com**, open the email from FormSubmit (check Spam and Promotions) and click **Activate Form**.
+3. In **support@fistbump.kids**, open the email from FormSubmit (check Spam) and click **Activate Form**.
 4. Submit the test again. The enrolment email should arrive.
 
 ## Changing things later

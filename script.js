@@ -1,8 +1,8 @@
 // ===== Settings =====
 // Enquiries are emailed to this address through FormSubmit (https://formsubmit.co), free, no backend needed.
-const ENQUIRY_EMAIL = 'anandnjp2026@gmail.com';
+const ENQUIRY_EMAIL = 'support@fistbump.kids';
 // Enrolment applications are emailed here, and the parent gets an automatic copy.
-const ENROL_EMAIL = 'anandnjp2026@gmail.com';
+const ENROL_EMAIL = 'support@fistbump.kids';
 const WHATSAPP_NUMBER = '919686457788';
 
 document.addEventListener('DOMContentLoaded', () => {
