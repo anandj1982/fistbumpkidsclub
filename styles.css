@@ -268,6 +268,12 @@ details p { padding-bottom: 18px; margin: 0; }
 @media (max-width: 860px) { .study-cards { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } }
 @media (max-width: 560px) { .timeline li.study { margin: 6px -8px; padding-left: 8px; padding-right: 8px; } }
 
+/* parent app coming-soon banner */
+.app-banner { display: flex; gap: 16px; align-items: center; margin-top: 2rem; background: var(--navy); color: var(--white); border-radius: 18px; padding: 20px 24px; }
+.app-banner .app-ico { font-size: 2rem; line-height: 1; }
+.app-banner b { display: block; font-family: 'Poppins', sans-serif; font-weight: 600; color: var(--yellow); font-size: 1.05rem; }
+.app-banner p { margin: 4px 0 0; color: #C9D2E3; font-size: .93rem; }
+
 /* footer */
 .site-footer { background: #142038; color: #C9D2E3; padding: 36px 0; }
 .footer-grid { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
